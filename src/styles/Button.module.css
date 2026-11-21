@@ -1,0 +1,130 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition), border-color var(--transition),
+    transform var(--transition), box-shadow var(--transition);
+}
+
+.button svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition);
+}
+
+.button:hover svg {
+  transform: translateX(3px);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: var(--gold);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: var(--gold-dark);
+  box-shadow: 0 10px 24px rgba(168, 135, 90, 0.35);
+}
+
+.dark {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.dark:hover {
+  background: var(--charcoal-deep);
+  box-shadow: var(--shadow-md);
+}
+
+.outline {
+  border-color: var(--charcoal);
+  color: var(--charcoal);
+}
+
+.outline:hover {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.light {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--white);
+}
+
+.light:hover {
+  background: var(--white);
+  color: var(--charcoal);
+}
+
+.whatsapp {
+  background: #25d366;
+  color: var(--white);
+}
+
+.whatsapp:hover {
+  background: #1ebe5b;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp:hover svg {
+  transform: none;
+}
+
+.small {
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 0.85rem;
+}
+
+.full {
+  width: 100%;
+}
+
+/* Text link with arrow */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color var(--transition), gap var(--transition);
+}
+
+.link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.link:hover {
+  border-color: currentColor;
+  gap: 12px;
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .group .button {
+    flex: 1 1 100%;
+  }
+}

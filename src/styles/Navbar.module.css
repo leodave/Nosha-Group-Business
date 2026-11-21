@@ -1,0 +1,239 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  color: var(--white);
+  transition: background var(--transition), box-shadow var(--transition), color var(--transition);
+}
+
+.header::before {
+  /* soft gradient keeps the white nav readable over bright photos */
+  content: '';
+  position: absolute;
+  inset: 0 0 -40px 0;
+  background: linear-gradient(to bottom, rgba(27, 36, 40, 0.55), transparent);
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.solid {
+  background: var(--white);
+  color: var(--charcoal);
+  box-shadow: 0 1px 0 var(--border), var(--shadow-sm);
+}
+
+.solid::before {
+  opacity: 0;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--nav-height);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.nav {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 36px);
+}
+
+.link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 6px 0;
+  opacity: 0.88;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--transition);
+}
+
+.link:hover,
+.active {
+  opacity: 1;
+}
+
+.link:hover::after,
+.link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.solid .link.active {
+  color: var(--gold-dark);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- Language switcher ---------- */
+.lang {
+  position: relative;
+}
+
+.langButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.solid .langButton {
+  border-color: var(--border);
+}
+
+.langButton:hover {
+  border-color: var(--gold);
+}
+
+.chevron {
+  transition: transform var(--transition);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.langMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  padding: 8px;
+  background: var(--white);
+  color: var(--charcoal);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.langMenuOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.langOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  transition: background var(--transition);
+}
+
+.langOption:hover {
+  background: var(--beige);
+}
+
+.langActive {
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+/* ---------- Mobile ---------- */
+.burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.drawer {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px var(--gutter) 32px;
+  background: var(--white);
+  color: var(--charcoal);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.drawerOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), color var(--transition);
+}
+
+.drawerLink svg {
+  color: var(--gold);
+}
+
+.drawerOpen .drawerLink {
+  opacity: 1;
+  transform: none;
+}
+
+.drawerLink.active {
+  color: var(--gold-dark);
+}
+
+@media (max-width: 1024px) {
+  .nav,
+  .cta {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+  }
+}
+
+@media (min-width: 1025px) {
+  .drawer {
+    display: none;
+  }
+}

@@ -1,0 +1,246 @@
+/* ---------- Category gallery toolbar ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.filter:hover {
+  border-color: var(--charcoal);
+  color: var(--charcoal);
+}
+
+.filterActive,
+.filterActive:hover {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--white);
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--beige);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.filterActive .count {
+  background: var(--gold);
+  color: var(--white);
+}
+
+.showing {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Products overview: alternating category rows ---------- */
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 28px 32px;
+  margin-bottom: clamp(56px, 8vw, 96px);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-lg);
+  background: var(--beige);
+}
+
+.intro p {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 500;
+}
+
+.rows {
+  display: grid;
+  gap: clamp(64px, 9vw, 120px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 80px);
+}
+
+.row:nth-child(even) .rowMedia {
+  order: 2;
+}
+
+.rowMedia {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.rowImage {
+  object-fit: cover;
+  transition: transform 1.1s var(--ease);
+}
+
+.rowMedia:hover .rowImage {
+  transform: scale(1.05);
+}
+
+.rowNumber {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+
+.rowTitle {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  margin-bottom: 14px;
+}
+
+.rowText {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.tag {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--beige);
+  font-size: 0.82rem;
+  color: var(--charcoal-soft);
+}
+
+.rowFooter {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.rowCount {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Other categories strip ---------- */
+.others {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.other {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: border-color var(--transition), box-shadow var(--transition), color var(--transition);
+}
+
+.other svg {
+  flex-shrink: 0;
+  color: var(--gold);
+  transition: transform var(--transition);
+}
+
+.other:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.other:hover svg {
+  transform: translateX(4px);
+}
+
+@media (max-width: 960px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .row:nth-child(even) .rowMedia {
+    order: 0;
+  }
+
+  .others {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .others {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex-shrink: 0;
+  }
+}
