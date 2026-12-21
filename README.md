@@ -104,7 +104,8 @@ Subcategory ids: `steel`, `aluminum`, `plywood-mdf`, `building-materials`, `indu
 ```
 Nosha-Group-Business/
 ├── public/
-│   └── favicon.svg                 Browser tab icon
+│   ├── favicon.png / apple-touch-icon.png   Browser tab and home-screen icons (from the logo)
+│   └── og-image.png                Link-preview image (full logo on white)
 ├── src/
 │   ├── pages/                      ← ALL PAGES
 │   │   ├── _app.js                 App wrapper: fonts, global CSS, layout
@@ -123,7 +124,7 @@ Nosha-Group-Business/
 │   │   ├── Navbar.jsx              Header, desktop links + Products mega-menu, mobile menu
 │   │   ├── LanguageSwitcher.jsx    EN / አማ / 中文 dropdown
 │   │   ├── Footer.jsx
-│   │   ├── Logo.jsx                SVG redraw of the Ninghua logo (replace with the official vector file)
+│   │   ├── Logo.jsx                Official logo mark (logo-mark*.png) + text wordmark
 │   │   ├── Seo.jsx                 <head> tags for each page
 │   │   ├── Hero.jsx                Home hero
 │   │   ├── PageHeader.jsx          Header image + breadcrumb for inner pages
@@ -240,10 +241,11 @@ Overwrite the file in `src/assets/images/` with the same file name, or add a new
 
 ### Replace the logo
 
-`src/components/Logo.jsx` draws the Ninghua hexagon mark as inline SVG (the gold half stays gold, the dark half
-follows the text color so it works on the transparent and white header). To use the official file instead, put it in
-`src/assets/images/` and render it with `next/image`. The component accepts a `light` prop: use a white version of the
-logo on dark backgrounds.
+`src/components/Logo.jsx` shows the hexagon mark cut from the company logo, next to a text wordmark. There are two
+transparent PNGs in `src/assets/images/`: `logo-mark.png` for light backgrounds and `logo-mark-light.png` (black parts
+turned white) for the transparent header and the dark footer, picked by the `light` prop. The browser icons and the
+link-preview image in `public/` come from the same artwork. When a high-resolution or vector logo is available,
+replace these files with the same names.
 
 ---
 
@@ -332,7 +334,7 @@ It also runs on any Node.js host with `npm run build && npm start`.
 
 - [ ] Native speakers review the **Amharic** and **Chinese** translations
 - [ ] Replace stock photos with company product and office photos
-- [ ] Replace the SVG logo redraw in `Logo.jsx` with the official vector logo
+- [ ] Replace the logo PNGs (made from a 392px WhatsApp image) with a high-resolution or vector version
 - [ ] Confirm the company history (2010 Welin Trading sister company, founded 2019) and the offices still apply to Ninghua
 - [ ] Replace the sample products in `products.js` with the real product list
 - [ ] Confirm the official Chinese company name (the Chinese pages currently use "Ninghua Industrial Trading")

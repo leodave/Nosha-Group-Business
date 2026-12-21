@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { site, languages } from '@/data/site';
 
 // Pass `absolute` when the title already contains the brand name (e.g. the home page)
-export default function Seo({ title, description, image, absolute = false }) {
+export default function Seo({ title, description, image = '/og-image.png', absolute = false }) {
   const { asPath, locale, defaultLocale } = useRouter();
   const path = asPath.split('?')[0].split('#')[0];
   const localePrefix = (code) => (code === defaultLocale ? '' : `/${code}`);

@@ -12,8 +12,8 @@
 
 .mark {
   flex-shrink: 0;
-  width: 40px;
-  height: 44px;
+  width: 42px;
+  height: auto;
 }
 
 .words {
@@ -53,8 +53,7 @@
   }
 
   .mark {
-    width: 32px;
-    height: 35px;
+    width: 34px;
   }
 
   .name {
