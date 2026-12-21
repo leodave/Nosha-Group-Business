@@ -1,20 +1,22 @@
-import Link from 'next/link';
 import Seo from '@/components/Seo';
 import PageHeader from '@/components/PageHeader';
+import SectionHeading from '@/components/SectionHeading';
+import SubcategoryCard from '@/components/SubcategoryCard';
+import CategoryCard from '@/components/CategoryCard';
 import ProductGallery from '@/components/ProductGallery';
 import CtaBanner from '@/components/CtaBanner';
-import Icon from '@/components/Icon';
+import Reveal from '@/components/Reveal';
 import useTranslation from '@/hooks/useTranslation';
 import categories, { getCategory } from '@/data/categories';
 import { getProductsByCategory } from '@/data/products';
 import section from '@/styles/Section.module.css';
+import card from '@/styles/Card.module.css';
 import s from '@/styles/Products.module.css';
 
 export default function CategoryPage({ slug }) {
   const { t, pick } = useTranslation();
   const category = getCategory(slug);
   const products = getProductsByCategory(slug);
-  const others = categories.filter((c) => c.slug !== slug);
 
   return (
     <>
@@ -26,9 +28,23 @@ export default function CategoryPage({ slug }) {
         crumbs={[{ label: t('nav.products'), href: '/products' }, { label: pick(category.name) }]}
       />
 
-      <section className={section.section}>
+      <section className={`${section.section} ${section.beige}`}>
         <div className={section.container}>
-          <ProductGallery key={slug} category={category} products={products} />
+          <SectionHeading eyebrow={pick(category.name)} title={t('categoryPage.subsTitle')} />
+          <div className={card.subGrid}>
+            {category.subs.map((sub, i) => (
+              <Reveal key={sub.id} delay={(i % 4) * 80}>
+                <SubcategoryCard sub={sub} category={category} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={section.section} id="catalog">
+        <div className={section.container}>
+          <SectionHeading eyebrow={t('nav.products')} title={t('categoryPage.productsTitle')} />
+          <ProductGallery category={category} products={products} />
         </div>
       </section>
 
@@ -40,12 +56,14 @@ export default function CategoryPage({ slug }) {
             <h2 className={section.title}>{t('categoryPage.otherCategories')}</h2>
           </div>
           <div className={s.others}>
-            {others.map((other) => (
-              <Link key={other.slug} href={`/products/${other.slug}`} className={s.other}>
-                {pick(other.name)}
-                <Icon name="arrowRight" size={18} />
-              </Link>
-            ))}
+            {categories.map(
+              (other, i) =>
+                other.slug !== slug && (
+                  <Reveal key={other.slug}>
+                    <CategoryCard category={other} index={i} />
+                  </Reveal>
+                )
+            )}
           </div>
         </div>
       </section>

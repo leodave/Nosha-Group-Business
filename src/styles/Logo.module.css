@@ -11,24 +11,9 @@
 }
 
 .mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--gold);
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--gold);
-  position: relative;
-}
-
-.mark::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid var(--gold);
-  opacity: 0.35;
+  flex-shrink: 0;
+  width: 40px;
+  height: 44px;
 }
 
 .words {
@@ -37,19 +22,48 @@
   line-height: 1;
 }
 
+/* Heavy geometric sans, matching the wordmark in the company logo */
 .name {
-  font-family: var(--font-cormorant), Georgia, serif;
-  font-size: 1.6rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
 
 .sub {
   margin-top: 5px;
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  opacity: 0.75;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+/* Small text on the white header needs the darker gold to stay readable */
+.logo:not(.light) .sub {
+  color: var(--gold-dark);
+}
+
+/* Keep the logo narrow enough that the language switcher and menu button fit on small phones */
+@media (max-width: 420px) {
+  .logo {
+    gap: 9px;
+  }
+
+  .mark {
+    width: 32px;
+    height: 35px;
+  }
+
+  .name {
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.16em;
+  }
 }

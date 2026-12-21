@@ -51,7 +51,7 @@ select.input {
 }
 
 .input::placeholder {
-  color: #9aa3a7;
+  color: #9a9a9a;
 }
 
 .input:hover {

@@ -1,12 +1,12 @@
 const zh = {
   meta: {
-    tagline: '您在家具、家居用品及国际采购领域值得信赖的合作伙伴。',
-    homeTitle: 'Nosha 家居 | 家具、室内材料与国际采购',
-    homeDesc: '埃塞俄比亚家具、家居用品、室内材料、卫浴洁具及原材料供应商，在亚的斯亚贝巴和广州设有办事处。',
+    tagline: '您在建筑材料、重型设备、车辆及国际采购领域值得信赖的合作伙伴。',
+    homeTitle: 'Ninghua Industrial Trading | 建筑材料、重型设备与车辆',
+    homeDesc: '埃塞俄比亚钢材、铝材、胶合板与中密度板、建筑材料、工业机械、发电机、电梯及商用车辆供应商，在亚的斯亚贝巴和广州设有办事处。',
     aboutTitle: '关于我们',
-    aboutDesc: '了解 Nosha 家居的发展历程、愿景、使命与价值观。',
+    aboutDesc: '了解 Ninghua Industrial Trading 的发展历程、愿景、使命与价值观。',
     productsTitle: '产品中心',
-    productsDesc: '浏览家具、装饰材料、原材料、卫浴洁具及项目供应。',
+    productsDesc: '浏览建筑与原材料、重型设备与动力、车辆与商用车队。',
     servicesTitle: '服务项目',
     servicesDesc: '国际采购、采购协调、集货及物流运输支持。',
     contactTitle: '联系我们',
@@ -20,6 +20,7 @@ const zh = {
     services: '服务项目',
     contact: '联系我们',
     cta: '获取报价',
+    productsMenu: '显示产品分类',
     menu: '菜单',
     close: '关闭',
     language: '语言',
@@ -32,6 +33,9 @@ const zh = {
     explore: '查看',
     viewCategory: '查看分类',
     inquire: '发送询价',
+    requestQuote: '获取报价',
+    viewProducts: '查看产品',
+    subcategories: '个分类',
     whatsapp: 'WhatsApp',
     call: '致电',
     ethiopia: '埃塞俄比亚',
@@ -47,35 +51,37 @@ const zh = {
 
   hero: {
     eyebrow: '亚的斯亚贝巴 · 广州',
-    title1: '营造更美好的空间。',
+    title1: '助力产业建设。',
     title2: '连接全球市场。',
-    text: '您在家具、家居用品、室内材料及国际采购解决方案方面值得信赖的合作伙伴。',
+    text: '建筑与原材料、重型设备与动力、车辆与商用车队，直接源自国际制造商，是您值得信赖的合作伙伴。',
     scroll: '向下滚动',
     stats: [
       { value: '2010', label: '源自 Welin Trading PLC 的贸易根基' },
-      { value: '7+', label: '年以 Nosha 品牌服务客户' },
+      { value: '7+', label: '年服务客户经验' },
       { value: '2', label: '埃塞俄比亚与中国两地办事处' },
-      { value: '5', label: '核心产品与服务类别' },
+      { value: '3', label: '大产品板块，7 个分类' },
     ],
   },
 
   categories: {
     eyebrow: '供应范围',
     title: '产品分类',
-    text: '从一张沙发到整座酒店的配套，我们直接从值得信赖的国际制造商采购优质产品。',
+    text: '从一柜钢筋到整支卡车车队，我们直接从值得信赖的国际制造商采购优质产品。',
+    subEyebrow: '按分类浏览',
+    subTitle: '精准找到您所需的产品',
   },
 
   aboutPreview: {
-    eyebrow: '关于 Nosha',
+    eyebrow: '关于 Ninghua',
     title: '植根贸易，以诚立信。',
-    p1: 'Nosha 家居是一家埃塞俄比亚家具、家居用品及室内材料供应公司，依托成立于 2010 年的姊妹公司 Welin Trading PLC 的进口经验发展壮大。',
+    p1: 'Ninghua Industrial Trading 是一家埃塞俄比亚建筑材料、重型设备及商用车辆供应公司，依托成立于 2010 年的姊妹公司 Welin Trading PLC 的进口经验发展壮大。',
     p2: '我们在亚的斯亚贝巴和广州设有办事处，直接连接客户与国际制造商，让采购和进口更简单、更可靠、更便捷。',
     badge: '年贸易经验',
     points: ['立足埃塞俄比亚与中国', '与制造商直接合作', '服务企业与工程项目'],
   },
 
   why: {
-    eyebrow: '为什么选择 Nosha',
+    eyebrow: '为什么选择 Ninghua',
     title: '繁琐细节，交给我们',
     text: '寻找可靠的制造商、比较产品、议价及安排运输都可能充满挑战。我们为您全程管理。',
     items: [
@@ -107,11 +113,11 @@ const zh = {
     title: '服务行业与项目',
     text: '服务埃塞俄比亚及国际市场，重点拓展非洲市场。',
     items: [
+      { title: '承包商与开发商', text: '钢材、建筑材料及施工设备。' },
+      { title: '制造商与工厂', text: '原材料、机械设备及生产线。' },
       { title: '批发商与分销商', text: '大宗及整柜采购。' },
-      { title: '家具制造商', text: '板材、五金及生产材料。' },
-      { title: '住宅项目', text: '住宅、公寓及别墅。' },
-      { title: '商业建筑', text: '写字楼、零售及综合体项目。' },
-      { title: '酒店与服务业', text: '客房、大堂及餐厅。' },
+      { title: '运输与物流', text: '客车、卡车及商用车队。' },
+      { title: '商业建筑', text: '发电机、电梯及楼宇系统。' },
     ],
   },
 
@@ -137,7 +143,7 @@ const zh = {
       message: '留言',
       messagePlaceholder: '产品、数量、规格、时间要求……',
     },
-    customerTypes: ['批发商 / 分销商', '家具制造商', '承包商 / 开发商', '酒店 / 服务业', '办公 / 企业', '个人业主', '其他'],
+    customerTypes: ['承包商 / 开发商', '制造商 / 工厂', '批发商 / 分销商', '运输 / 车队运营商', '政府 / 机构', '个人买家', '其他'],
     select: '请选择…',
     submit: '通过 WhatsApp 发送',
     errors: {
@@ -148,13 +154,13 @@ const zh = {
     successTitle: '感谢您！',
     successText: 'WhatsApp 已打开并填好您的询价内容。只需点击发送，我们的团队将尽快回复。',
     sendAnother: '再次发送询价',
-    waGreeting: '您好 Nosha 家居，我想咨询一下。',
-    waProduct: '您好 Nosha，我对「{product}」感兴趣。',
+    waGreeting: '您好 Ninghua Industrial Trading，我想获取报价。',
+    waProduct: '您好 Ninghua，我想获取「{product}」的报价。',
     mapTitle: '办公地点',
   },
 
   footer: {
-    about: '您在家具、家居用品、室内材料及国际采购领域值得信赖的合作伙伴，连接全球制造商与非洲各地客户。',
+    about: '您在建筑材料、重型设备、车辆及国际采购领域值得信赖的合作伙伴，连接全球制造商与非洲各地客户。',
     productsTitle: '产品',
     companyTitle: '公司',
     contactTitle: '联系方式',
@@ -170,24 +176,24 @@ const zh = {
   },
 
   aboutPage: {
-    title: '关于 Nosha',
+    title: '关于 Ninghua',
     subtitle: '为埃塞俄比亚及非洲的企业和项目简化国际采购。',
     storyEyebrow: '我们的故事',
     storyTitle: '从进口经验到值得信赖的采购伙伴',
     story: [
-      'Nosha 家居是一家植根于国际贸易与进口的埃塞俄比亚家具、家居用品及室内材料供应公司。我们依托成立于 2010 年的姊妹公司 Welin Trading PLC 的丰富经验与贸易基础。',
-      'Nosha 成立于 2019 年，七年来一直为客户采购和供应家具、家居用品、装饰材料、卫浴产品以及家具制造原材料。',
-      '我们服务批发商、家具制造商、承包商以及住宅和商业建筑项目，负责寻找供应商、协调采购和组织供应等繁琐环节。',
+      'Ninghua Industrial Trading 是一家植根于国际贸易与进口的埃塞俄比亚建筑材料、重型设备及商用车辆供应公司。我们依托成立于 2010 年的姊妹公司 Welin Trading PLC 的丰富经验与贸易基础。',
+      '公司成立于 2019 年，七年来一直为客户采购和供应钢材、铝材、人造板、建筑材料、机械设备、动力设备及车辆。',
+      '我们服务承包商、制造商、批发商、车队运营商以及住宅和商业建筑项目，负责寻找供应商、协调采购和组织供应等繁琐环节。',
     ],
     timeline: [
       { year: '2010', title: 'Welin Trading PLC', text: '姊妹公司成立，积累了深厚的进口与贸易经验。' },
-      { year: '2019', title: 'Nosha 成立', text: 'Nosha 家居成立，专注于家具与室内领域。' },
+      { year: '2019', title: 'Ninghua 成立', text: 'Ninghua Industrial Trading 成立，专注于材料、设备与车辆领域。' },
       { year: '今天', title: '埃塞俄比亚与中国', text: '亚的斯亚贝巴与广州办事处连接客户与全球制造商。' },
     ],
     visionTitle: '我们的愿景',
-    vision: '成为家具、家居用品及室内材料解决方案领域值得信赖的国际合作伙伴，连接全球制造商与非洲乃至更广阔地区的企业和客户。',
+    vision: '成为建筑材料、重型设备及商用车辆供应领域值得信赖的国际合作伙伴，连接全球制造商与非洲乃至更广阔地区的企业和客户。',
     missionTitle: '我们的使命',
-    mission: '通过可靠的合作关系、专业的协调与以客户为中心的服务，简化优质家具、家居产品、装饰材料及生产资源的采购与进口流程。',
+    mission: '通过可靠的合作关系、专业的协调与以客户为中心的服务，简化优质建筑材料、工业机械、动力设备及车辆的采购与进口流程。',
     valuesEyebrow: '我们的准则',
     valuesTitle: '核心价值观',
     values: [
@@ -201,7 +207,7 @@ const zh = {
     marketsEyebrow: '客户与市场',
     marketsTitle: '服务埃塞俄比亚、非洲及更广阔的市场',
     marketsText: '我们服务埃塞俄比亚及国际市场，重点拓展非洲市场。',
-    customers: ['批发商与分销商', '家具制造企业', '住宅及建筑项目', '商业建筑与装修项目', '酒店、办公及服务业企业'],
+    customers: ['承包商与房地产开发商', '制造企业与工厂', '批发商与分销商', '运输、物流及车队运营商', '商业、住宅及公共建筑项目'],
   },
 
   servicesPage: {
@@ -209,20 +215,20 @@ const zh = {
     subtitle: '从选品到运输的一站式采购支持，让您专注于业务发展。',
     introEyebrow: '我们的服务',
     introTitle: '让国际采购变得简单',
-    introText: '国际采购往往复杂且耗时。Nosha 为您管理关键细节，协调采购与供应全过程。',
+    introText: '国际采购往往复杂且耗时。Ninghua 为您管理关键细节，协调采购与供应全过程。',
     services: [
       { title: '产品采购', text: '寻找符合您规格、品质要求及预算的产品与制造商。' },
       { title: '供应商沟通', text: '中国团队直接与制造商沟通，消除语言和时差障碍。' },
       { title: '报价与采购', text: '收集并比较报价，进行议价并协调订单。' },
       { title: '集货与运输', text: '整合多家供应商的产品，并按需安排运输。' },
-      { title: '项目供应', text: '为住宅、商业、办公及酒店项目提供完整供应方案。' },
-      { title: '制造商与批发供应', text: '为企业稳定、持续地供应原材料及大宗产品。' },
+      { title: '项目供应', text: '为建筑及基础设施项目提供材料、设备与动力的完整供应方案。' },
+      { title: '制造商与车队供应', text: '为企业稳定、持续地供应原材料、机械设备及车辆。' },
     ],
   },
 
   productsPage: {
     title: '产品中心',
-    subtitle: '从值得信赖的国际制造商采购优质家具、室内材料及各类产品。',
+    subtitle: '从值得信赖的国际制造商采购建筑材料、重型设备及车辆。',
     intro: '没有找到所需产品？我们可按您的规格定制采购，欢迎咨询。',
   },
 
@@ -231,7 +237,9 @@ const zh = {
     showing: '显示',
     ctaTitle: '在寻找特定产品吗？',
     ctaText: '我们可根据您的具体规格、数量及预算进行采购。欢迎发送您的需求。',
-    otherCategories: '其他分类',
+    otherCategories: '其他产品板块',
+    subsTitle: '本板块分类',
+    productsTitle: '产品',
   },
 
   notFound: {

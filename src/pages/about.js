@@ -29,7 +29,7 @@ export default function About() {
         crumbs={[{ label: t('nav.about') }]}
       />
 
-      <SplitSection image="aboutPartnership" secondaryImage="catFurniture" alt="Business partnership handshake">
+      <SplitSection image="aboutPartnership" secondaryImage="aboutWelding" alt="Business partnership handshake">
         <span className={section.eyebrow}>{t('aboutPage.storyEyebrow')}</span>
         <h2 className={section.title}>{t('aboutPage.storyTitle')}</h2>
         {t('aboutPage.story').map((paragraph) => (

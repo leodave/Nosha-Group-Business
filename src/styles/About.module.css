@@ -29,7 +29,7 @@
   font-size: clamp(2.6rem, 4vw, 3.4rem);
   font-weight: 600;
   line-height: 1;
-  color: var(--gold);
+  color: var(--gold-dark);
   margin-bottom: 18px;
 }
 
@@ -131,7 +131,7 @@
   font-family: var(--font-cormorant), Georgia, serif;
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--gold-dark);
   min-width: 28px;
 }
 

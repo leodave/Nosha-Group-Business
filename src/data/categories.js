@@ -1,109 +1,123 @@
-// The five main product categories from the brief.
-// `subs` drive the filter chips on each category page.
+// The three main product groups and their seven subcategories, from the Ninghua catalog spec.
+// Each group is a page (/products/[slug]); each subcategory is a filter tab and image card on it.
 
 const categories = [
   {
-    slug: 'furniture-home',
-    image: 'catFurniture',
+    slug: 'construction-raw-materials',
+    image: 'catConstruction',
     name: {
-      en: 'Furniture & Home Furnishing',
-      am: 'የቤት ዕቃዎችና የቤት ማስዋቢያዎች',
-      zh: '家具与家居用品',
+      en: 'Construction & Raw Materials',
+      am: 'የግንባታና ጥሬ ዕቃዎች',
+      zh: '建筑与原材料',
     },
     short: {
-      en: 'Living, bedroom, dining and office furniture, storage and home accessories.',
-      am: 'የሳሎን፣ የመኝታ፣ የመመገቢያና የቢሮ ዕቃዎች፣ የማከማቻ መፍትሄዎችና የቤት መለዋወጫዎች።',
-      zh: '客厅、卧室、餐厅及办公家具，收纳方案与家居配饰。',
+      en: 'Steel, aluminum, plywood & MDF and general building materials for contractors, developers and manufacturers.',
+      am: 'ለኮንትራክተሮች፣ ለአልሚዎችና ለአምራቾች ብረት፣ አሉሚኒየም፣ ፕላይውድና MDF እንዲሁም አጠቃላይ የግንባታ ቁሳቁሶች።',
+      zh: '为承包商、开发商和制造商供应钢材、铝材、胶合板与中密度板及各类建筑材料。',
     },
     subs: [
-      { id: 'living', en: 'Living room', am: 'ሳሎን', zh: '客厅家具' },
-      { id: 'bedroom', en: 'Bedroom', am: 'መኝታ ቤት', zh: '卧室家具' },
-      { id: 'dining', en: 'Dining room', am: 'መመገቢያ', zh: '餐厅家具' },
-      { id: 'office', en: 'Office', am: 'ቢሮ', zh: '办公家具' },
-      { id: 'storage', en: 'Cabinets & storage', am: 'ካቢኔቶችና ማከማቻ', zh: '橱柜与收纳' },
-      { id: 'accessories', en: 'Home accessories', am: 'የቤት መለዋወጫዎች', zh: '家居配饰' },
+      {
+        id: 'steel',
+        image: 'subSteel',
+        name: { en: 'Steel', am: 'ብረት', zh: '钢材' },
+        short: {
+          en: 'Rebar, coils, beams and structural sections.',
+          am: 'የኮንክሪት ብረት፣ የብረት ጥቅልሎች፣ ቢሞችና የመዋቅር ብረቶች።',
+          zh: '螺纹钢、钢卷、钢梁及结构型钢。',
+        },
+      },
+      {
+        id: 'aluminum',
+        image: 'subAluminum',
+        name: { en: 'Aluminum', am: 'አሉሚኒየም', zh: '铝材' },
+        short: {
+          en: 'Aluminum profiles, sheets and extrusions.',
+          am: 'የአሉሚኒየም ፕሮፋይሎች፣ ሉሆችና ኤክስትሩዥኖች።',
+          zh: '铝型材、铝板及挤压铝材。',
+        },
+      },
+      {
+        id: 'plywood-mdf',
+        image: 'subPlywood',
+        name: { en: 'Plywood & MDF', am: 'ፕላይውድና MDF', zh: '胶合板与中密度板' },
+        short: {
+          en: 'Engineered wood panels and sheets.',
+          am: 'የተቀነባበሩ የእንጨት ፓነሎችና ሉሆች።',
+          zh: '工程木板材与人造板。',
+        },
+      },
+      {
+        id: 'building-materials',
+        image: 'subBuilding',
+        name: { en: 'General Building Materials', am: 'አጠቃላይ የግንባታ ቁሳቁሶች', zh: '通用建筑材料' },
+        short: {
+          en: 'Cement, tiles and finishing hardware.',
+          am: 'ሲሚንቶ፣ ሴራሚኮችና የማጠናቀቂያ ሃርድዌር።',
+          zh: '水泥、瓷砖及装修五金。',
+        },
+      },
     ],
   },
   {
-    slug: 'decorative-interior',
-    image: 'catDecorative',
+    slug: 'heavy-equipment-power',
+    image: 'catEquipment',
     name: {
-      en: 'Decorative & Interior Materials',
-      am: 'የማስዋቢያና የውስጥ ዲዛይን ቁሳቁሶች',
-      zh: '装饰与室内材料',
+      en: 'Heavy Equipment & Power',
+      am: 'ከባድ ማሽነሪዎችና የኃይል መሣሪያዎች',
+      zh: '重型设备与动力',
     },
     short: {
-      en: 'Wall panels and coverings, flooring, ceilings, decorative lighting and finishing products.',
-      am: 'የግድግዳ ፓነሎችና መሸፈኛዎች፣ የወለል፣ የኮርኒስ ቁሳቁሶች፣ የማስዋቢያ መብራቶችና የማጠናቀቂያ ምርቶች።',
-      zh: '墙面装饰板与墙面覆盖材料、地板、吊顶、装饰灯具及室内装修产品。',
+      en: 'Industrial and construction machinery, diesel generators and passenger & freight elevators.',
+      am: 'የኢንዱስትሪና የግንባታ ማሽነሪዎች፣ የናፍጣ ጄኔሬተሮች እንዲሁም የሰውና የዕቃ አሳንሰሮች።',
+      zh: '工业与工程机械、柴油发电机组以及客梯和货梯。',
     },
     subs: [
-      { id: 'wall', en: 'Wall panels & coverings', am: 'የግድግዳ ፓነሎች', zh: '墙板与墙面材料' },
-      { id: 'flooring', en: 'Flooring', am: 'የወለል ቁሳቁሶች', zh: '地板材料' },
-      { id: 'ceiling', en: 'Ceiling', am: 'የኮርኒስ ቁሳቁሶች', zh: '吊顶材料' },
-      { id: 'lighting', en: 'Decorative lighting', am: 'የማስዋቢያ መብራቶች', zh: '装饰灯具' },
-      { id: 'finishing', en: 'Interior finishing', am: 'የውስጥ ማጠናቀቂያ', zh: '室内装修产品' },
+      {
+        id: 'industrial-machinery',
+        image: 'subMachinery',
+        name: { en: 'Industrial Machinery', am: 'የኢንዱስትሪ ማሽነሪዎች', zh: '工业机械' },
+        short: {
+          en: 'Manufacturing, processing and plant machinery.',
+          am: 'የማምረቻ፣ የማቀነባበሪያና የፋብሪካ ማሽነሪዎች።',
+          zh: '制造、加工及工厂设备。',
+        },
+      },
+      {
+        id: 'generators-elevators',
+        image: 'subGenerators',
+        name: { en: 'Generators & Elevators', am: 'ጄኔሬተሮችና አሳንሰሮች', zh: '发电机与电梯' },
+        short: {
+          en: 'Diesel power generators and passenger & freight elevators.',
+          am: 'የናፍጣ ጄኔሬተሮች እንዲሁም የሰውና የዕቃ አሳንሰሮች።',
+          zh: '柴油发电机组以及客梯和货梯。',
+        },
+      },
     ],
   },
   {
-    slug: 'raw-materials',
-    image: 'catRawMaterials',
+    slug: 'vehicles-commercial-fleet',
+    image: 'catVehicles',
     name: {
-      en: 'Raw Materials for Manufacturers',
-      am: 'ለቤት ዕቃ አምራቾች ጥሬ ዕቃዎች',
-      zh: '家具制造原材料',
+      en: 'Vehicles & Commercial Fleet',
+      am: 'የቤትና የንግድ ተሽከርካሪዎች',
+      zh: '车辆与商用车队',
     },
     short: {
-      en: 'MDF, plywood, particle boards, hardware, edge banding, upholstery and foam.',
-      am: 'MDF፣ ፕላይውድ፣ ፓርቲክል ቦርድ፣ ሃርድዌር፣ ኤጅ ባንዲንግ፣ የጨርቅ ቁሳቁሶችና ፎም።',
-      zh: '中密度板、胶合板、刨花板、五金配件、封边条、软包面料及海绵。',
+      en: 'Passenger cars, commercial buses and heavy-duty trucks for businesses and fleet operators.',
+      am: 'ለንግድ ድርጅቶችና ለትራንስፖርት ኦፕሬተሮች የቤት መኪኖች፣ የንግድ አውቶቡሶችና ከባድ የጭነት መኪኖች።',
+      zh: '为企业和车队运营商提供乘用车、商用客车及重型卡车。',
     },
     subs: [
-      { id: 'boards', en: 'MDF, plywood & boards', am: 'MDF፣ ፕላይውድና ቦርዶች', zh: '板材' },
-      { id: 'hardware', en: 'Hardware & fittings', am: 'ሃርድዌርና መገጣጠሚያዎች', zh: '五金配件' },
-      { id: 'edge', en: 'Edge banding', am: 'ኤጅ ባንዲንግ', zh: '封边条' },
-      { id: 'upholstery', en: 'Upholstery & foam', am: 'የጨርቅ ቁሳቁሶችና ፎም', zh: '软包面料与海绵' },
-    ],
-  },
-  {
-    slug: 'sanitary-bathroom',
-    image: 'catSanitary',
-    name: {
-      en: 'Sanitary Ware & Bathroom',
-      am: 'የንፅህና መጠበቂያና የመታጠቢያ ቤት ምርቶች',
-      zh: '卫浴洁具与浴室产品',
-    },
-    short: {
-      en: 'Sinks and basins, toilets, shower systems, faucets, fittings and bathroom accessories.',
-      am: 'የእጅ መታጠቢያዎች፣ መፀዳጃዎች፣ የሻወር ሲስተሞች፣ ቧንቧዎች፣ መገጣጠሚያዎችና የመታጠቢያ ቤት መለዋወጫዎች።',
-      zh: '洗手盆、马桶、淋浴系统、水龙头、配件及浴室配饰。',
-    },
-    subs: [
-      { id: 'basins', en: 'Sinks & basins', am: 'የእጅ መታጠቢያዎች', zh: '洗手盆' },
-      { id: 'toilets', en: 'Toilets', am: 'መፀዳጃዎች', zh: '马桶' },
-      { id: 'showers', en: 'Shower systems', am: 'የሻወር ሲስተሞች', zh: '淋浴系统' },
-      { id: 'faucets', en: 'Faucets & fittings', am: 'ቧንቧዎችና መገጣጠሚያዎች', zh: '水龙头与配件' },
-      { id: 'accessories', en: 'Accessories & more', am: 'መለዋወጫዎችና ሌሎች', zh: '配饰及其他' },
-    ],
-  },
-  {
-    slug: 'project-supply',
-    image: 'catProjects',
-    name: {
-      en: 'Customized Sourcing & Project Supply',
-      am: 'ብጁ የግዢ አገልግሎትና የፕሮጀክት አቅርቦት',
-      zh: '定制采购与项目供应',
-    },
-    short: {
-      en: 'Complete supply for housing, commercial, hospitality, office and wholesale projects.',
-      am: 'ለመኖሪያ ቤት፣ ለንግድ፣ ለሆቴል፣ ለቢሮና ለጅምላ ፕሮጀክቶች የተሟላ አቅርቦት።',
-      zh: '为住宅、商业、酒店、办公及批发项目提供一站式供应。',
-    },
-    subs: [
-      { id: 'residential', en: 'Residential', am: 'መኖሪያ ቤት', zh: '住宅项目' },
-      { id: 'commercial', en: 'Commercial', am: 'ንግድ', zh: '商业项目' },
-      { id: 'hospitality', en: 'Hotels & hospitality', am: 'ሆቴልና መስተንግዶ', zh: '酒店项目' },
-      { id: 'business', en: 'Manufacturers & wholesale', am: 'አምራቾችና ጅምላ', zh: '制造商与批发' },
+      {
+        id: 'vehicles',
+        image: 'subVehicles',
+        name: { en: 'Cars, Buses & Trucks', am: 'መኪኖች፣ አውቶቡሶችና የጭነት መኪኖች', zh: '轿车、客车与卡车' },
+        short: {
+          en: 'Passenger vehicles, commercial buses and heavy-duty trucks.',
+          am: 'የቤት መኪኖች፣ የንግድ አውቶቡሶችና ከባድ የጭነት መኪኖች።',
+          zh: '乘用车、商用客车及重型卡车。',
+        },
+      },
     ],
   },
 ];
@@ -111,3 +125,8 @@ const categories = [
 export default categories;
 
 export const getCategory = (slug) => categories.find((c) => c.slug === slug);
+
+// Every subcategory with its parent group attached, in catalog order
+export const subcategories = categories.flatMap((category) => category.subs.map((sub) => ({ ...sub, category })));
+
+export const getSubcategory = (id) => subcategories.find((sub) => sub.id === id);

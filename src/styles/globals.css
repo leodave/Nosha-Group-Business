@@ -1,26 +1,27 @@
 /* ==========================================================
-   Nosha Home and Furnishing — design tokens & base styles
-   Palette from the brief: warm beige, white, dark charcoal, subtle gold
+   Ninghua Industrial Trading — design tokens & base styles
+   Palette from the company logo: black #1A1A1A, metallic gold #C5A059, clean white
    ========================================================== */
 
 :root {
   /* Brand colors */
-  --gold: #a8875a;
-  --gold-dark: #8c6f45;
-  --gold-light: #d9c4a1;
-  --gold-soft: rgba(168, 135, 90, 0.12);
-  --charcoal: #263238;
-  --charcoal-deep: #1b2428;
-  --charcoal-soft: #37474f;
-  --beige: #f5f0e8;
-  --beige-dark: #ebe3d6;
+  --gold: #c5a059;
+  --gold-dark: #8f6f2e; /* darker gold for text on white, keeps contrast readable */
+  --gold-light: #e0c88f;
+  --gold-soft: rgba(197, 160, 89, 0.12);
+  --charcoal: #1a1a1a;
+  --charcoal-deep: #111111;
+  --charcoal-soft: #333333;
+  /* --beige is the light neutral used for alternating sections (name kept from the original theme) */
+  --beige: #f6f6f4;
+  --beige-dark: #ebebe7;
   --white: #ffffff;
 
   /* Text */
-  --text: #263238;
-  --text-muted: #5f6b70;
+  --text: #1a1a1a;
+  --text-muted: #5c5c5c;
   --text-light: rgba(255, 255, 255, 0.82);
-  --border: #e6ded1;
+  --border: #e4e4e0;
 
   /* Layout */
   --container: 1240px;
@@ -31,9 +32,9 @@
   --nav-height: 84px;
 
   /* Effects */
-  --shadow-sm: 0 2px 10px rgba(38, 50, 56, 0.06);
-  --shadow-md: 0 12px 36px rgba(38, 50, 56, 0.1);
-  --shadow-lg: 0 24px 60px rgba(38, 50, 56, 0.16);
+  --shadow-sm: 0 2px 10px rgba(26, 26, 26, 0.06);
+  --shadow-md: 0 12px 36px rgba(26, 26, 26, 0.1);
+  --shadow-lg: 0 24px 60px rgba(26, 26, 26, 0.16);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --transition: 0.35s var(--ease);
 }

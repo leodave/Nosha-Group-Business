@@ -41,8 +41,12 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-dark);
   margin-bottom: 18px;
+}
+
+.dark .eyebrow {
+  color: var(--gold);
 }
 
 .eyebrow::before {
@@ -91,6 +95,11 @@
 
 .headingRow .heading {
   margin-bottom: 0;
+}
+
+/* Second heading inside the same section (e.g. subcategories under the main groups) */
+.subHeadingRow {
+  margin-top: clamp(72px, 9vw, 112px);
 }
 
 /* Breadcrumb used in page headers */

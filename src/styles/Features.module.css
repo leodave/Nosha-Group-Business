@@ -59,7 +59,7 @@
 
 .card:hover .icon {
   background: var(--gold);
-  color: var(--white);
+  color: var(--charcoal);
 }
 
 .number {
