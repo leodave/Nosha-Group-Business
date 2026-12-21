@@ -10,7 +10,7 @@ export default function NotFound() {
   return (
     <>
       <Seo title={t('notFound.title')} description={t('notFound.text')} />
-      <PageHeader title={t('notFound.title')} subtitle={t('notFound.text')} image="heroHouse" crumbs={[{ label: '404' }]} />
+      <PageHeader title={t('notFound.title')} subtitle={t('notFound.text')} image="catConstruction" crumbs={[{ label: '404' }]} />
       <section className={section.section}>
         <div className={`${section.container} ${section.center}`} style={{ textAlign: 'center' }}>
           <Button href="/" icon="arrowRight">

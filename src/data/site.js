@@ -1,10 +1,12 @@
 // Central company details — edit here and the whole site updates.
 
 export const site = {
-  name: 'Nosha Home and Furnishing',
-  shortName: 'Nosha',
+  name: 'Ninghua Industrial Trading',
+  shortName: 'Ninghua',
   sisterCompany: 'Welin Trading PLC',
-  url: 'https://www.noshahome.com',
+  // Production domain, e.g. 'https://www.example.com' (no trailing slash). While empty, canonical/hreflang/og:url
+  // tags are left out so search engines are not pointed at the wrong site. TODO: set before launch.
+  url: '',
   email: '',
 };
 

@@ -30,10 +30,10 @@ export default function ProductCard({ product, subLabel }) {
         <p className={s.productText}>{pick(product.desc)}</p>
         <div className={s.productActions}>
           <Link
-            href={{ pathname: '/contact', query: { category: product.category, product: product.id } }}
-            className={`${btn.button} ${btn.dark} ${btn.small}`}
+            href={{ pathname: '/contact', query: { category: product.sub, product: product.id } }}
+            className={`${btn.button} ${btn.primary} ${btn.small}`}
           >
-            <span>{t('common.inquire')}</span>
+            <span>{t('common.requestQuote')}</span>
           </Link>
           <a
             href={whatsappLink(offices[0].whatsapp, waText)}

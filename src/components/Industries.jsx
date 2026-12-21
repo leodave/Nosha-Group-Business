@@ -7,7 +7,7 @@ import section from '@/styles/Section.module.css';
 import s from '@/styles/Card.module.css';
 
 // Image for each industry, in the same order as industries.items in the translations
-const industryImages = ['rWarehouse', 'catRawMaterials', 'jResidential', 'jCommercial', 'jHotel'];
+const industryImages = ['jConstruction', 'indFactory', 'rWarehouse', 'indLogistics', 'jCommercial'];
 
 export default function Industries() {
   const { t } = useTranslation();

@@ -8,24 +8,20 @@
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(27, 36, 40, 0.88) 0%, rgba(27, 36, 40, 0.35) 50%, rgba(27, 36, 40, 0.05) 100%);
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.88) 0%, rgba(26, 26, 26, 0.35) 50%, rgba(26, 26, 26, 0.05) 100%);
   transition: background var(--transition);
 }
 
-/* ---------- Category cards (bento grid) ---------- */
+/* ---------- Main group cards (three across) ---------- */
 .categoryGrid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  grid-auto-rows: 310px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 460px;
   gap: 20px;
 }
 
 .categoryGrid > * {
   height: 100%;
-}
-
-.featuredCell {
-  grid-row: span 2;
 }
 
 .category {
@@ -45,7 +41,7 @@
 }
 
 .category:hover .shade {
-  background: linear-gradient(to top, rgba(27, 36, 40, 0.92) 0%, rgba(27, 36, 40, 0.45) 60%, rgba(27, 36, 40, 0.1) 100%);
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.92) 0%, rgba(26, 26, 26, 0.45) 60%, rgba(26, 26, 26, 0.1) 100%);
 }
 
 .index {
@@ -70,8 +66,20 @@
   margin-bottom: 8px;
 }
 
-.featured .categoryTitle {
-  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+/* Subcategory names listed on each group card */
+.subList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.subList li {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .categoryText {
@@ -149,6 +157,84 @@
 
 .tile:hover .tileBody::before {
   width: 48px;
+}
+
+/* ---------- Subcategory cards ---------- */
+.subGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.sub {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.sub:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.sub:hover .image {
+  transform: scale(1.06);
+}
+
+.subMedia {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--beige);
+}
+
+.subBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px;
+}
+
+.subTitle {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.subText {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.subFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.subLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  transition: gap var(--transition);
+}
+
+.subLink:hover {
+  gap: 10px;
 }
 
 /* ---------- Product cards ---------- */
@@ -233,13 +319,8 @@
 
 @media (max-width: 860px) {
   .categoryGrid {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 280px;
-  }
-
-  .featuredCell {
-    grid-column: 1 / -1;
-    grid-row: span 1;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 340px;
   }
 
   .tileGrid {
@@ -249,8 +330,7 @@
 
 @media (max-width: 560px) {
   .categoryGrid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 300px;
+    grid-auto-rows: 360px;
   }
 
   .tileGrid {

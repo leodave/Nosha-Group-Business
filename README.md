@@ -1,9 +1,9 @@
-# Nosha Home and Furnishing — Website
+# Ninghua Industrial Trading — Website
 
-> **Your Trusted Partner in Furniture, Home Furnishing and International Sourcing.**
+> **Your Trusted Partner in Construction Materials, Heavy Equipment, Vehicles and International Sourcing.**
 
-The company website for **Nosha Home and Furnishing**, an Ethiopian supplier of furniture, home furnishing,
-interior materials, sanitary ware and raw materials for furniture manufacturers. The company has offices in
+The company website for **Ninghua Industrial Trading**, an Ethiopian supplier of construction and raw materials,
+heavy equipment and power, and vehicles and commercial fleets. The company has offices in
 **Addis Ababa, Ethiopia** and **Guangzhou, China**.
 
 ## Summary
@@ -14,9 +14,9 @@ interior materials, sanitary ware and raw materials for furniture manufacturers.
 | **Tech** | Next.js 15 (Pages Router) · React 19 · plain JavaScript · CSS Modules |
 | **Backend** | None. Front-end only: inquiries are sent through WhatsApp |
 | **Languages** | English (default), Amharic (አማርኛ), Simplified Chinese (简体中文) |
-| **Pages** | Home · About Us · Products · 5 product category pages · Our Services · Contact Us · 404 |
-| **Design** | Premium, minimal and architectural: warm beige, white, dark charcoal and subtle gold. Cormorant Garamond headings with Inter body text |
-| **Content source** | Built from `Nosha_Home_and_Furnishing_Website_Brief.pdf` |
+| **Pages** | Home · About Us · Products · 3 product group pages · Our Services · Contact Us · 404 |
+| **Design** | Brand palette from the company logo: black `#1A1A1A`, metallic gold `#C5A059` and clean white. Cormorant Garamond headings with Inter body text |
+| **Content source** | Built from `Nosha_Home_and_Furnishing_Website_Brief.pdf`, then restructured by `Ninghua_Website_Category_Spec.pdf` (catalog, navigation, brand colors, quote buttons) |
 
 ---
 
@@ -59,7 +59,7 @@ npm start            # serve the production build → http://localhost:3000
 | `http://localhost:3000/` | English home |
 | `http://localhost:3000/am` | Amharic home |
 | `http://localhost:3000/zh` | Chinese home |
-| `http://localhost:3000/products/furniture-home` | A category gallery |
+| `http://localhost:3000/products/construction-raw-materials` | A product group page |
 | `http://localhost:3000/contact` | Contact, maps and inquiry form |
 
 ---
@@ -68,8 +68,9 @@ npm start            # serve the production build → http://localhost:3000
 
 - **Responsive design** for phones, tablets and desktops, with a full-screen mobile menu
 - **3 languages** with a language switcher in the header. Each language has its own URL (`/`, `/am`, `/zh`)
-- **Product gallery:** 5 categories and 33 products, with filters by subcategory on each category page
-- **Inquiry options on every product:** "Send Inquiry" opens the contact form already filled in, and the "WhatsApp" button opens a chat with a ready-made message
+- **Product catalog:** 3 main groups and 7 subcategories, each with its own image card, plus 22 sample products. Filter tabs by group on `/products` and by subcategory on each group page
+- **Products mega-menu** in the header: the 3 groups and 7 subcategories with thumbnails (nested list in the mobile menu)
+- **"Request a Quote" on every subcategory and product:** opens the contact form already filled in, and the "WhatsApp" button opens a chat with a ready-made message
 - **WhatsApp everywhere:** a floating chat button (visitors choose the Ethiopia or China office), WhatsApp buttons on office cards, and a form that sends through WhatsApp
 - **Inquiry form** that checks each field before sending and asks which office to send to
 - **Google Maps** for both offices, with tabs to switch between them and "Get directions" links
@@ -85,15 +86,16 @@ npm start            # serve the production build → http://localhost:3000
 
 | Route | Sections |
 | --- | --- |
-| `/` **Home** | Hero with headline and buttons → key figures → 5 product categories → About Nosha → Why choose us → Sourcing process (5 steps) → Industries we serve → Contact & inquiry |
-| `/about` **About Us** | Company story → timeline (2010 Welin Trading → 2019 Nosha → today) → Vision & Mission → 6 core values → customers & markets → call to action |
-| `/products` **Products** | All 5 categories, each with a photo, its subcategories, product count and a link |
-| `/products/[category]` **Category** | Filterable product gallery → "Looking for something specific?" banner → links to the other categories |
+| `/` **Home** | Hero with headline and buttons → key figures → 3 product groups + 7 subcategory cards → About Ninghua → Why choose us → Sourcing process (5 steps) → Industries we serve → Contact & inquiry |
+| `/about` **About Us** | Company story → timeline (2010 Welin Trading → 2019 Ninghua → today) → Vision & Mission → 6 core values → customers & markets → call to action |
+| `/products` **Products** | Filter tabs (All + 3 groups); each group with its cover photo and its subcategory cards. `?group=<slug>` opens one group |
+| `/products/[category]` **Group** | Subcategory cards → product gallery with subcategory tabs (`?sub=<id>` selects one) → "Looking for something specific?" banner → the other groups |
 | `/services` **Our Services** | Intro → 6 services → sourcing process → industries → call to action |
 | `/contact` **Contact Us** | Office cards (call / WhatsApp) → Google Maps → inquiry form |
 | `/404` | Page not found |
 
-Category slugs: `furniture-home`, `decorative-interior`, `raw-materials`, `sanitary-bathroom`, `project-supply`.
+Group slugs: `construction-raw-materials`, `heavy-equipment-power`, `vehicles-commercial-fleet`.
+Subcategory ids: `steel`, `aluminum`, `plywood-mdf`, `building-materials`, `industrial-machinery`, `generators-elevators`, `vehicles`.
 
 ---
 
@@ -114,14 +116,14 @@ Nosha-Group-Business/
 │   │   ├── 404.js                  Not found
 │   │   └── products/
 │   │       ├── index.js            Products overview
-│   │       └── [category].js       One page per category (pre-built for every language)
+│   │       └── [category].js       One page per product group (pre-built for every language)
 │   │
 │   ├── components/                 ← ALL COMPONENTS
 │   │   ├── Layout.jsx              Navbar + page + Footer + WhatsApp button
-│   │   ├── Navbar.jsx              Header, desktop links, mobile menu
+│   │   ├── Navbar.jsx              Header, desktop links + Products mega-menu, mobile menu
 │   │   ├── LanguageSwitcher.jsx    EN / አማ / 中文 dropdown
 │   │   ├── Footer.jsx
-│   │   ├── Logo.jsx                Temporary wordmark (replace with real logo)
+│   │   ├── Logo.jsx                SVG redraw of the Ninghua logo (replace with the official vector file)
 │   │   ├── Seo.jsx                 <head> tags for each page
 │   │   ├── Hero.jsx                Home hero
 │   │   ├── PageHeader.jsx          Header image + breadcrumb for inner pages
@@ -129,7 +131,7 @@ Nosha-Group-Business/
 │   │   ├── Button.jsx              All buttons and button links
 │   │   ├── Icon.jsx                Built-in icons (no icon library needed)
 │   │   ├── Reveal.jsx              Fade-in-on-scroll wrapper
-│   │   ├── CategoryGrid.jsx / CategoryCard.jsx
+│   │   ├── CategoryGrid.jsx / CategoryCard.jsx / SubcategoryCard.jsx
 │   │   ├── ProductGallery.jsx / ProductCard.jsx
 │   │   ├── AboutPreview.jsx / SplitSection.jsx
 │   │   ├── WhyChoose.jsx / FeatureCard.jsx
@@ -143,18 +145,18 @@ Nosha-Group-Business/
 │   │   ├── globals.css             Colors, spacing, fonts, base styles, fade-in animation
 │   │   ├── Section.module.css      SHARED: section, container, eyebrow, title, text
 │   │   ├── Button.module.css       SHARED: every button style
-│   │   ├── Card.module.css         SHARED: category cards, industry tiles, product cards
+│   │   ├── Card.module.css         SHARED: group cards, subcategory cards, industry tiles, product cards
 │   │   ├── Features.module.css     SHARED: icon cards (why us, values, services)
 │   │   ├── Split.module.css        SHARED: image + text layout
 │   │   └── Navbar, Footer, Hero, PageHeader, Process, About, Products,
 │   │       Contact, Form, CtaBanner, Logo, Social, WhatsAppFloat .module.css
 │   │
-│   ├── assets/images/              ← ALL IMAGES (41 stock photos)
+│   ├── assets/images/              ← ALL IMAGES (43 stock photos)
 │   │
 │   ├── data/                       ← ALL EDITABLE CONTENT
 │   │   ├── site.js                 Company name, offices, phones, WhatsApp, social links, languages
-│   │   ├── categories.js           5 categories + their subcategories (3 languages)
-│   │   ├── products.js             33 products (3 languages)
+│   │   ├── categories.js           3 groups + 7 subcategories with images (3 languages)
+│   │   ├── products.js             22 sample products (3 languages)
 │   │   ├── images.js               Image list: imports each photo once and gives it a name
 │   │   └── translations/
 │   │       ├── en.js               All interface text, English
@@ -189,7 +191,7 @@ Nosha-Group-Business/
   ```
 
 - **Colors, spacing and fonts** are defined once as variables in `globals.css`, such as `var(--gold)`, `var(--charcoal)` and `var(--beige)`.
-- **Images** are imported once in `data/images.js` and referred to by name (for example `image: 'pLivingSofa'`) everywhere else.
+- **Images** are imported once in `data/images.js` and referred to by name (for example `image: 'pRebar'`) everywhere else.
 
 ---
 
@@ -203,7 +205,7 @@ No React knowledge is needed for these changes. Edit the file, save, and the sit
 | Social media links (set `url: ''` to hide one) | `src/data/site.js` → `socialLinks` |
 | Production domain (used for SEO links) | `src/data/site.js` → `site.url` |
 | Any interface text (headlines, buttons, form labels…) | `src/data/translations/en.js`, `am.js`, `zh.js` |
-| Product categories / filter chips | `src/data/categories.js` |
+| Product groups, subcategories and their photos | `src/data/categories.js` |
 | Products | `src/data/products.js` |
 | Photos | `src/assets/images/` + `src/data/images.js` |
 | Logo | `src/components/Logo.jsx` |
@@ -211,25 +213,25 @@ No React knowledge is needed for these changes. Edit the file, save, and the sit
 
 ### Add a product
 
-1. Copy the photo to `src/assets/images/`, e.g. `p-oak-wardrobe.jpg` (landscape, about 1600px wide).
+1. Copy the photo to `src/assets/images/`, e.g. `p-steel-pipes.jpg` (landscape, about 1600px wide).
 2. Register it in `src/data/images.js`:
    ```js
-   import pOakWardrobe from '@/assets/images/p-oak-wardrobe.jpg';
-   // …and add pOakWardrobe to the images object
+   import pSteelPipes from '@/assets/images/p-steel-pipes.jpg';
+   // …and add pSteelPipes to the images object
    ```
 3. Add an entry to `src/data/products.js`:
    ```js
    {
-     id: 'oak-wardrobe',              // unique, lowercase, hyphens
-     category: 'furniture-home',      // one of the 5 category slugs
-     sub: 'storage',                  // a sub id from categories.js
-     image: 'pOakWardrobe',
-     name: { en: 'Oak Wardrobes', am: '…', zh: '…' },
-     desc: { en: 'Solid oak wardrobes…', am: '…', zh: '…' },
+     id: 'steel-pipes',                       // unique, lowercase, hyphens
+     category: 'construction-raw-materials',  // one of the 3 group slugs
+     sub: 'steel',                            // a subcategory id from categories.js
+     image: 'pSteelPipes',
+     name: { en: 'Steel Pipes', am: '…', zh: '…' },
+     desc: { en: 'Seamless and welded pipes…', am: '…', zh: '…' },
    },
    ```
 
-The product then appears automatically in its category gallery, filter count and inquiry options.
+The product then appears automatically in its group gallery, filter tab count and subcategory card count.
 
 ### Replace a stock photo
 
@@ -238,8 +240,10 @@ Overwrite the file in `src/assets/images/` with the same file name, or add a new
 
 ### Replace the logo
 
-Put the logo file in `src/assets/images/` and replace what `src/components/Logo.jsx` displays with a
-`next/image` `<Image>`. The component accepts a `light` prop: use a white version of the logo on dark backgrounds.
+`src/components/Logo.jsx` draws the Ninghua hexagon mark as inline SVG (the gold half stays gold, the dark half
+follows the text color so it works on the transparent and white header). To use the official file instead, put it in
+`src/assets/images/` and render it with `next/image`. The component accepts a `light` prop: use a white version of the
+logo on dark backgrounds.
 
 ---
 
@@ -253,7 +257,7 @@ Put the logo file in `src/assets/images/` and replace what `src/components/Logo.
 
 ```js
 const { t, pick, locale } = useTranslation();
-t('hero.title1');          // "Creating Better Spaces." / "የተሻሉ ቦታዎችን እንፈጥራለን።" / "营造更美好的空间。"
+t('hero.title1');          // "Building Industry." / "ኢንዱስትሪን እንገነባለን።" / "助力产业建设。"
 pick(product.name);        // picks product.name[locale]
 ```
 
@@ -266,13 +270,13 @@ pick(product.name);        // picks product.name[locale]
 
 There is no server, so the form works like this:
 
-1. The visitor fills in their name, company, phone, customer type, product interest, office and message.
+1. The visitor fills in their name, company, phone, customer type, product interest (the 7 subcategories, grouped), office and message.
 2. Name, phone and message are checked, and errors appear next to the fields.
 3. On submit, the inquiry is formatted in the visitor's language and opened with
    `https://wa.me/<office number>?text=…` for the office they chose.
 4. A thank-you message is shown, with a button to send another inquiry.
 
-The product "Send Inquiry" buttons link to `/contact?category=…&product=…`, which fills in the form for that product.
+The "Request a Quote" buttons link to `/contact?category=<subcategory id>&product=<product id>` (`product` is optional), which fills in the form for that subcategory or product.
 
 **To switch to email or an API later:** replace the body of `handleSubmit` in `src/components/InquiryForm.jsx`
 (for example with Formspree, EmailJS or your own API route). The rest of the form stays the same.
@@ -285,12 +289,13 @@ WhatsApp numbers are set in `src/data/site.js` (international format, digits onl
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--gold` | `#a8875a` | Accents, main buttons, labels |
-| `--gold-light` | `#d9c4a1` | Accents on dark backgrounds |
-| `--charcoal` | `#263238` | Text, dark sections, dark buttons |
-| `--charcoal-deep` | `#1b2428` | Footer |
-| `--beige` | `#f5f0e8` | Alternate section backgrounds |
-| `--white` | `#ffffff` | Main background, cards |
+| `--gold` | `#C5A059` | Brand metallic gold: accents, main buttons (with black text) |
+| `--gold-dark` | `#8F6F2E` | Gold for small text on white, where `#C5A059` is too light to read |
+| `--gold-light` | `#E0C88F` | Accents on dark backgrounds |
+| `--charcoal` | `#1A1A1A` | Brand black: text, dark sections, dark buttons |
+| `--charcoal-deep` | `#111111` | Footer |
+| `--beige` | `#F6F6F4` | Light neutral for alternate section backgrounds (name kept from the original theme) |
+| `--white` | `#FFFFFF` | Main background, cards |
 
 - **Fonts:** Cormorant Garamond (headings), Inter (body text), Noto Sans Ethiopic and Noto Sans SC (Amharic and Chinese), all loaded with `next/font` so there's no extra request to Google.
 - **Layout:** content is at most 1240px wide, and side padding and section spacing scale with the screen size.
@@ -327,7 +332,10 @@ It also runs on any Node.js host with `npm run build && npm start`.
 
 - [ ] Native speakers review the **Amharic** and **Chinese** translations
 - [ ] Replace stock photos with company product and office photos
-- [ ] Replace the temporary text logo in `Logo.jsx`
+- [ ] Replace the SVG logo redraw in `Logo.jsx` with the official vector logo
+- [ ] Confirm the company history (2010 Welin Trading sister company, founded 2019) and the offices still apply to Ninghua
+- [ ] Replace the sample products in `products.js` with the real product list
+- [ ] Confirm the official Chinese company name (the Chinese pages currently use "Ninghua Industrial Trading")
 - [ ] Set real **social media URLs** in `site.js`
 - [ ] Set the production **domain** (`site.url`) and, optionally, a company email
 - [ ] Confirm both WhatsApp numbers are active WhatsApp accounts
@@ -342,7 +350,7 @@ The project is built so features can be added later:
 - A headless CMS (e.g. Sanity or Strapi) so staff can edit products without touching code
 - Product detail pages with photo galleries and specifications
 - Sending the form to email or a CRM alongside WhatsApp
-- A projects / portfolio page with completed hotel and housing projects
+- A projects / portfolio page with completed construction and supply projects
 - Analytics (Google Analytics or Plausible) and conversion tracking on inquiry buttons
 - A downloadable product catalogue (PDF)
 
@@ -353,4 +361,4 @@ The project is built so features can be added later:
 - Stock photography: [Unsplash](https://unsplash.com) (free to use under the Unsplash License). Temporary until company photos are provided.
 - Built with [Next.js](https://nextjs.org).
 
-© Nosha Home and Furnishing, sister company of Welin Trading PLC.
+© Ninghua Industrial Trading, sister company of Welin Trading PLC.

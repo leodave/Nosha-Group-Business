@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/Button';
 import Icon from '@/components/Icon';
 import useTranslation from '@/hooks/useTranslation';
-import categories from '@/data/categories';
+import categories, { getSubcategory } from '@/data/categories';
 import { offices, whatsappLink } from '@/data/site';
 import s from '@/styles/Form.module.css';
 
@@ -54,7 +54,7 @@ export default function InquiryForm({ defaultCategory = '', defaultMessage = '' 
     if (Object.keys(errors).length) return;
 
     const office = offices.find((o) => o.id === values.office) || offices[0];
-    const category = categories.find((c) => c.slug === values.category);
+    const sub = getSubcategory(values.category);
     const lines = [
       t('contact.waGreeting'),
       '',
@@ -62,7 +62,7 @@ export default function InquiryForm({ defaultCategory = '', defaultMessage = '' 
       values.company.trim() && `${fields.company.replace(/\s*\(.*\)/, '')}: ${values.company.trim()}`,
       `${fields.phone}: ${values.phone.trim()}`,
       values.customerType && `${fields.customerType}: ${values.customerType}`,
-      category && `${fields.category}: ${pick(category.name)}`,
+      sub && `${fields.category}: ${pick(sub.category.name)} › ${pick(sub.name)}`,
       '',
       values.message.trim(),
     ].filter((line) => line !== false && line !== undefined && line !== null);
@@ -155,9 +155,13 @@ export default function InquiryForm({ defaultCategory = '', defaultMessage = '' 
         <select name="category" value={values.category} onChange={update} className={s.input}>
           <option value="">{t('contact.select')}</option>
           {categories.map((cat) => (
-            <option key={cat.slug} value={cat.slug}>
-              {pick(cat.name)}
-            </option>
+            <optgroup key={cat.slug} label={pick(cat.name)}>
+              {cat.subs.map((sub) => (
+                <option key={sub.id} value={sub.id}>
+                  {pick(sub.name)}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </label>

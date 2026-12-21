@@ -11,8 +11,8 @@ export default function Hero() {
   return (
     <section className={s.hero}>
       <Image
-        src={images.heroLiving}
-        alt="Modern living room interior"
+        src={images.heroIndustrial}
+        alt="Container port with cargo cranes"
         fill
         priority
         placeholder="blur"

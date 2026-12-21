@@ -29,14 +29,15 @@
   transform: translateY(-2px);
 }
 
+/* Black on gold, like the logo; white on #C5A059 is too low-contrast to read */
 .primary {
   background: var(--gold);
-  color: var(--white);
+  color: var(--charcoal);
 }
 
 .primary:hover {
-  background: var(--gold-dark);
-  box-shadow: 0 10px 24px rgba(168, 135, 90, 0.35);
+  background: #b38f4a;
+  box-shadow: 0 10px 24px rgba(197, 160, 89, 0.35);
 }
 
 .dark {
@@ -91,30 +92,6 @@
 
 .full {
   width: 100%;
-}
-
-/* Text link with arrow */
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--gold);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
-  transition: border-color var(--transition), gap var(--transition);
-}
-
-.link svg {
-  width: 16px;
-  height: 16px;
-}
-
-.link:hover {
-  border-color: currentColor;
-  gap: 12px;
 }
 
 .group {

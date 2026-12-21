@@ -15,21 +15,22 @@ export default function Seo({ title, description, image, absolute = false }) {
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
-      <link rel="canonical" href={canonical} />
-      {languages.map((lang) => (
-        <link
-          key={lang.code}
-          rel="alternate"
-          hrefLang={lang.code}
-          href={`${site.url}${localePrefix(lang.code)}${path === '/' ? '' : path}`}
-        />
-      ))}
+      {site.url && <link rel="canonical" href={canonical} />}
+      {site.url &&
+        languages.map((lang) => (
+          <link
+            key={lang.code}
+            rel="alternate"
+            hrefLang={lang.code}
+            href={`${site.url}${localePrefix(lang.code)}${path === '/' ? '' : path}`}
+          />
+        ))}
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={site.name} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonical} />
-      {image && <meta property="og:image" content={`${site.url}${image}`} />}
+      {site.url && <meta property="og:url" content={canonical} />}
+      {site.url && image && <meta property="og:image" content={`${site.url}${image}`} />}
       <meta name="twitter:card" content="summary_large_image" />
     </Head>
   );

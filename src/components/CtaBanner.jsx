@@ -14,7 +14,7 @@ export default function CtaBanner({ title, text }) {
     <section className={s.wrap}>
       <div className={section.container}>
         <Reveal className={s.banner}>
-          <Image src={images.heroLounge} alt="" fill placeholder="blur" sizes="(max-width: 1280px) 100vw, 1240px" className={s.bg} />
+          <Image src={images.jConstruction} alt="" fill placeholder="blur" sizes="(max-width: 1280px) 100vw, 1240px" className={s.bg} />
           <div className={s.overlay} />
           <div className={s.content}>
             <h2 className={s.title}>{title || t('ctaBanner.title')}</h2>
